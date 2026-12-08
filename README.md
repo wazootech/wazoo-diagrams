@@ -4,10 +4,10 @@ An illustrated gallery of hand-inked, interactive diagrams explaining how Wazoo
 works.
 
 Each diagram draws one idea as an everyday machine you can press — a single,
-self-contained isometric HTML page — and the whole set is built and published to
-GitHub Pages: the gallery at the site root, each diagram at its own subpath.
+self-contained isometric HTML page — and the whole set is built and served by a
+Cloudflare Worker: the gallery at the site root, each diagram at its own subpath.
 
-**Site:** https://wazootech.github.io/wazoo-diagrams/
+**Site:** https://diagrams.wazoo.dev
 
 The sibling [wazoo-anatomy](https://github.com/wazootech-archive/wazoo-anatomy) gallery
 takes mechanisms apart in muted metal; this one draws them in flat colour with
@@ -20,7 +20,8 @@ figures/<slug>/     figure.html + figure.json  (one diagram per directory)
 engine/             vendored Colorfigures engine (see Licensing)
 scripts/            build-site.mjs
 gallery/template.html   the gallery page template (build-site fills in the cards)
-.github/workflows/pages.yml   build + deploy to Pages on push to main
+wrangler.jsonc      Cloudflare Workers static-assets config (serves _site/)
+.github/workflows/pages.yml   publishes the github.io redirect
 ```
 
 ## Add a diagram
@@ -55,8 +56,15 @@ node scripts/build-site.mjs
 This inlines the engine into each `figures/*/figure.html` and assembles the
 gallery into `_site/`. Open `_site/index.html` to preview; it needs no server.
 
-Deployment is automatic: push to `main` builds and publishes via GitHub Actions.
-The repository's Pages source must be set to **GitHub Actions**.
+Deployment is automatic: Cloudflare Workers Builds runs
+`node scripts/build-site.mjs` and deploys `_site/` to https://diagrams.wazoo.dev
+on every push to `main`. Other branches get a preview at
+`<branch>.preview.diagrams.wazoo.dev`.
+
+The old address, https://wazootech.github.io/wazoo-diagrams/, still works:
+GitHub Pages publishes only `.github/pages-redirect.html` (as `index.html` and
+`404.html`), which sends every old path to the same path on diagrams.wazoo.dev.
+The repository's Pages source must stay set to **GitHub Actions**.
 
 ## Licensing
 
