@@ -9,7 +9,7 @@ GitHub Pages: the gallery at the site root, each diagram at its own subpath.
 
 **Site:** https://wazootech.github.io/wazoo-diagrams/
 
-The sibling [wazoo-anatomy](https://github.com/wazootech/wazoo-anatomy) gallery
+The sibling [wazoo-anatomy](https://github.com/wazootech-archive/wazoo-anatomy) gallery
 takes mechanisms apart in muted metal; this one draws them in flat colour with
 the [Colorfigures](https://april-zhu.com/colorfigures) skill.
 
