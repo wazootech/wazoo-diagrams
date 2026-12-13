@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Wazoo diagrams moved to diagrams.wazoo.dev</title>
+  <meta name="robots" content="noindex">
+  <link rel="canonical" href="https://diagrams.wazoo.dev/">
+  <script>
+    // GitHub Pages serves this page as index.html and as 404.html, so every
+    // old wazootech.github.io/wazoo-diagrams/<path> lands here. Keep the path,
+    // query and hash, and drop the /wazoo-diagrams prefix.
+    (function () {
+      var path = location.pathname.replace(/^\/wazoo-diagrams(?=\/|$)/, "") || "/";
+      location.replace("https://diagrams.wazoo.dev" + path + location.search + location.hash);
+    })();
+  </script>
+  <meta http-equiv="refresh" content="1; url=https://diagrams.wazoo.dev/">
+</head>
+<body>
+  <p>Wazoo diagrams moved to <a href="https://diagrams.wazoo.dev/">diagrams.wazoo.dev</a>.</p>
+</body>
+</html>

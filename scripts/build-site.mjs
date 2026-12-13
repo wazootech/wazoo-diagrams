@@ -105,7 +105,6 @@ function main() {
   }
 
   writeFileSync(join(OUT, "index.html"), render(metas));
-  writeFileSync(join(OUT, ".nojekyll"), "");
   console.log(`\nbuilt ${metas.length} figure(s) into _site/`);
 }
 
